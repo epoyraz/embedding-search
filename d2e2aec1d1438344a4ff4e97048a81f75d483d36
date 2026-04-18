@@ -1,0 +1,29 @@
+.gcloudignore
+  85182a9ac9862999 1-15
+.dockerignore
+  85182a9ac9862999 1-13
+Dockerfile
+  85182a9ac9862999 1-32
+cloudbuild.yaml
+  85182a9ac9862999 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.0",
+  "base_commit_sha": "d2e2aec1d1438344a4ff4e97048a81f75d483d36",
+  "prompts": {
+    "85182a9ac9862999": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019da178-c783-77e2-83d1-63e26848fec3",
+        "model": "gpt-5.4"
+      },
+      "human_author": "Enes Poyraz",
+      "messages": [],
+      "total_additions": 79,
+      "total_deletions": 0,
+      "accepted_lines": 79,
+      "overriden_lines": 0
+    }
+  }
+}
