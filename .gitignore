@@ -16,6 +16,11 @@
 # next.js
 /.next/
 /out/
+/.cache/
+
+# local demo data
+/data/raw/
+/data/search/
 
 # production
 /build

@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Search Jobs
 
-## Getting Started
+A clean, search-first Next.js demo for semantic job search over the latest Swiss job export.
 
-First, run the development server:
+![Search demo screenshot](docs/search-demo.png)
+
+## What It Does
+
+- downloads the latest `all_jobs.sqlite` export from `jobboard-data-exports`
+- creates embeddings for job cards with Microsoft Harrier
+- stores vectors locally in SQLite with `sqlite-vec`
+- serves a minimal search UI that feels closer to a search engine than a dashboard
+
+The runtime uses the JavaScript-friendly ONNX port of Harrier:
+
+- source model: `microsoft/harrier-oss-v1-270m`
+- runtime model: `onnx-community/harrier-oss-v1-270m-ONNX`
+
+## Stack
+
+- Next.js 16
+- React 19
+- `better-sqlite3`
+- `sqlite-vec`
+- `@huggingface/transformers`
+
+## Screenshot
+
+The UI is intentionally minimal:
+
+- one search field
+- no debug panels
+- no vector-score noise in the interface
+- plain result links with lightweight metadata
+
+## Local Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Building The Index
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Build the full local search index:
 
-## Learn More
+```bash
+npm run index:jobs
+```
 
-To learn more about Next.js, take a look at the following resources:
+Build a smaller subset for faster iteration:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run index:jobs -- --limit=250
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
+- The current source export contains compact job-card data, not full descriptions, so searchable text is synthesized from title, company, category, location, workload, and posting date.
+- Model weights are downloaded locally into `.cache/huggingface/` on first use.
+- Generated SQLite files live under `data/`.
+- Model files, caches, and generated databases are ignored by git and are not committed to this repository.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Why This Repo Exists
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This is a small reference project for people who want to see a pragmatic local embedding-search setup in Next.js without pulling in a larger vector database or an overbuilt UI.
