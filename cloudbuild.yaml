@@ -1,0 +1,19 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - $_IMAGE
+      - .
+
+images:
+  - $_IMAGE
+
+timeout: 3600s
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+
+substitutions:
+  _IMAGE: europe-west6-docker.pkg.dev/poyraz-digital/cloud-run-source-deploy/embedding-search:latest
